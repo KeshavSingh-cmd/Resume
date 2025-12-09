@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keshav Singh's Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom Styles for non-Tailwind elements and base setup */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        
+        :root {
+            /* Define Custom Colors/Variables */
+            --primary-blue: #3b82f6; /* Tailwind blue-500 */
+            --accent-green: #10b981; /* Tailwind emerald-500 */
+            --dark-bg: #1f2937; /* Tailwind gray-800 */
+            --light-bg: #f9fafb; /* Tailwind gray-50 */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        /* Fixed Header Positioning */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 20;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Fixed Nav Positioning */
+        nav {
+            position: fixed;
+            top: 112px; /* Adjusted to sit below the header on desktop */
+            left: 0;
+            right: 0;
+            z-index: 10;
+            box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.05);
+        }
+
+        /* Adjust body padding for fixed header and nav on desktop */
+        @media (min-width: 768px) {
+            body {
+                padding-top: 156px; /* Header (48px) + Nav (44px) + Spacing */
+            }
+        }
+        
+        /* Adjust body padding for fixed header and nav on mobile (header and nav stack) */
+        @media (max-width: 767px) {
+            body {
+                padding-top: 160px; /* Adjust for stacked fixed elements */
+            }
+            header {
+                 /* Give header more space */
+                 height: 110px;
+            }
+            nav {
+                top: 110px; /* Position nav right under the header */
+            }
+        }
+
+        /* Smooth Scroll Link Focus (to prevent nav covering content) */
+        section:target::before {
+            content: "";
+            display: block;
+            height: 156px; /* Match padding-top */
+            margin-top: -156px; /* Negative margin to pull content back */
+            pointer-events: none;
+        }
+        
+        /* Custom list style for projects */
+        .project-list li > ul {
+            list-style: none;
+            padding-left: 1.5rem;
+            border-left: 2px dashed var(--accent-green);
+        }
+
+        .project-list li > ul li::before {
+            content: "•";
+            color: var(--accent-green);
+            font-weight: bold;
+            display: inline-block; 
+            width: 1em;
+            margin-left: -1em;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased">
+
+    <header class="bg-gray-900 text-white py-4 shadow-xl border-b-4 border-blue-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center">
+            <div class="text-center md:text-left">
+                <h1 class="text-3xl font-extrabold tracking-tight">Keshav Singh's Portfolio</h1>
+                <p class="text-lg font-light text-gray-400">Web Developer | Programmer</p>
+            </div>
+            <div class="social-links mt-3 md:mt-0 space-x-4">
+                <a href="https://linkedin.com" target="_blank" class="text-blue-400 hover:text-blue-300 transition duration-300 font-medium">LinkedIn</a>
+                <a href="https://github.com" target="_blank" class="text-blue-400 hover:text-blue-300 transition duration-300 font-medium">GitHub</a>
+            </div>
+        </div>
+    </header>
+
+    <nav class="bg-white py-3 border-b border-gray-200">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-center space-x-4 sm:space-x-8">
+            <a href="#resume" class="text-gray-600 hover:text-blue-600 font-semibold text-lg transition duration-300 py-1 px-3 rounded-md hover:bg-blue-50">Resume</a>
+            <a href="#biodata" class="text-gray-600 hover:text-blue-600 font-semibold text-lg transition duration-300 py-1 px-3 rounded-md hover:bg-blue-50">Bio-Data</a>
+            <a href="#projects" class="text-gray-600 hover:text-blue-600 font-semibold text-lg transition duration-300 py-1 px-3 rounded-md hover:bg-blue-50">Projects</a>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
+        
+        <section id="resume" class="py-12 md:py-16">
+            <h2 class="text-3xl font-bold mb-8 text-blue-600 border-b-4 border-blue-200 pb-2 inline-block">Resume</h2>
+            
+            <div class="bg-white p-6 sm:p-8 rounded-xl shadow-lg border-t-4 border-emerald-500 transition duration-500 hover:shadow-2xl">
+                
+                <div class="mb-8">
+                    <h3 class="text-2xl font-semibold mb-3 text-gray-700 border-l-4 border-blue-500 pl-3">Career Objective</h3>
+                    <p class="text-gray-600 leading-relaxed italic">
+                        Motivated and detail-oriented Computer Science student with a solid foundation in full stack development, data structures, and backend systems. Proficient in Python, Java, HTML, CSS, JavaScript, SQL, and MongoDB, with hands-on experience in developing web applications using the MERN stack. Eager to leverage technical skills and a passion for problem-solving in a dynamic and growth-oriented IT services or consulting role. Actively seeking opportunities to contribute to real-world projects and continue learning in a collaborative environment.
+                    </p>
+                </div>
+
+                <div class="mb-8">
+                    <h3 class="text-2xl font-semibold mb-3 text-gray-700 border-l-4 border-blue-500 pl-3">Education</h3>
+                    <ul class="space-y-3 text-gray-600 list-disc pl-5">
+                        <li><strong>B.E. in Computer Science & Engineering</strong> - Bangalore Institute of Technology, BIT Bengaluru</li>
+                        <li><strong>Higher Secondary Education (CBSE Board)</strong> - Delhi Public School</li>
+                        <li><strong>Secondary Education (ICSE Board)</strong> - Delhi Public School</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-2xl font-semibold mb-3 text-gray-700 border-l-4 border-blue-500 pl-3">Technical Skills</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="bg-blue-100 text-blue-800 text-sm font-medium px-4 py-1.5 rounded-full shadow-md">Java</span>
+                        <span class="bg-blue-100 text-blue-800 text-sm font-medium px-4 py-1.5 rounded-full shadow-md">Python</span>
+                        <span class="bg-blue-100 text-blue-800 text-sm font-medium px-4 py-1.5 rounded-full shadow-md">C</span>
+                        <span class="bg-emerald-100 text-emerald-800 text-sm font-medium px-4 py-1.5 rounded-full shadow-md">HTML/CSS/JS</span>
+                        <span class="bg-emerald-100 text-emerald-800 text-sm font-medium px-4 py-1.5 rounded-full shadow-md">React</span>
+                        <span class="bg-emerald-100 text-emerald-800 text-sm font-medium px-4 py-1.5 rounded-full shadow-md">MySQL</span>
+                        <span class="bg-emerald-100 text-emerald-800 text-sm font-medium px-4 py-1.5 rounded-full shadow-md">MongoDB</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="biodata" class="bg-gray-100 py-12 md:py-16 rounded-xl">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-bold mb-8 text-blue-600 border-b-4 border-blue-300 pb-2 inline-block">Bio-Data</h2>
+                <div class="bg-white p-6 sm:p-8 rounded-xl shadow-lg">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4 text-gray-700">
+                        <p><strong>Name:</strong> Keshav Singh</p>
+                        <p><strong>Date of Birth:</strong> 14/01/2005</p>
+                        <p><strong>Gender:</strong> Male</p>
+                        <p><strong>Nationality:</strong> Indian</p>
+                        <p><strong>Address:</strong> Bengaluru, Karnataka</p>
+                        <p><strong>Marital Status:</strong> Unmarried</p>
+                        <p><strong>Languages Known:</strong> English, Hindi, Kannada</p>
+                        <p><strong>Hobbies:</strong> Coding, Music, Travel</p>
+                        <p class="col-span-1 sm:col-span-2">
+                            <strong>Email:</strong> <a href="mailto:keshavsingh1405@gmail.com" class="text-blue-500 hover:underline">keshavsingh1405@gmail.com</a>
+                        </p>
+                        <p class="col-span-1 sm:col-span-2">
+                            <strong>Phone:</strong> <a href="tel:+919570718791" class="text-blue-500 hover:underline">+91 95707 18791</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="py-12 md:py-16">
+            <h2 class="text-3xl font-bold mb-8 text-blue-600 border-b-4 border-blue-200 pb-2 inline-block">Projects</h2>
+            
+            <ul class="space-y-10 project-list">
+                <li class="bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition duration-500">
+                    <strong class="text-xl font-bold text-gray-900 mb-2 block">University Course Management Portal</strong>
+                    <p class="text-sm font-medium text-blue-600 mb-3">Java (Spring Boot) | Thymeleaf | MySQL | REST API</p>
+                    <ul class="space-y-2 text-gray-600">
+                        <li>Developed a secure web portal for managing courses, student enrollments, and faculty assignments.</li>
+                        <li>Built the backend using **Java Spring Boot** for robust, enterprise-grade logic and exposed data via a secure RESTful API.</li>
+                        <li>Designed the frontend using **Thymeleaf** to ensure server-side rendered, accessible, and fast dynamic pages.</li>
+                        <li>Implemented role-based access control (RBAC) to manage student, faculty, and administrator permissions effectively.</li>
+                    </ul>
+                </li>
+
+                <li class="bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition duration-500">
+                    <strong class="text-xl font-bold text-gray-900 mb-2 block">Decentralized Chat Application</strong>
+                    <p class="text-sm font-medium text-emerald-600 mb-3">Python | Flask-SocketIO | React | WebRTC | Redis</p>
+                    <ul class="space-y-2 text-gray-600">
+                        <li>Created a real-time, peer-to-peer (P2P) chat application emphasizing privacy and low latency.</li>
+                        <li>Used **Flask-SocketIO** for establishing persistent, bidirectional communication channels and **WebRTC** for P2P media connections.</li>
+                        <li>Designed the user interface using **React** with a focus on a modern, responsive, and intuitive design.</li>
+                        <li>Utilized **Redis** for efficient caching of session data and message history, supporting over $1000$ concurrent connections.</li>
+                    </ul>
+                </li>
+
+                <li class="bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition duration-500">
+                    <strong class="text-xl font-bold text-gray-900 mb-2 block">Data Analysis Dashboard for Sales</strong>
+                    <p class="text-sm font-medium text-blue-600 mb-3">Python (Pandas, Matplotlib) | Django | SQLite</p>
+                    <ul class="space-y-2 text-gray-600">
+                        <li>Developed a web-based dashboard to visualize and analyze quarterly sales performance data.</li>
+                        <li>Ingested, cleaned, and processed large datasets using **Python's Pandas** library for data manipulation.</li>
+                        <li>Integrated dynamic data visualizations (charts, graphs) using **Matplotlib** and rendered them within a **Django** web framework.</li>
+                        <li>Enabled users to filter data by region and time period, leading to a $15\%$ improvement in sales forecasting accuracy.</li>
+                    </ul>
+                </li>
+            </ul>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-900 text-white py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-sm">&copy; 2025 Keshav Singh. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                // Get the target element
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+
+                if (targetElement) {
+                    // Calculate the offset to account for fixed header/nav
+                    const offset = 156; // Matching padding-top value
+                    const elementPosition = targetElement.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - offset;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Removed unused IntersectionObserver as there were no associated animations to control.
+    </script>
+
+</body>
+</html>
